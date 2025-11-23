@@ -1,0 +1,23 @@
+<div class="container" [class.loading]="saving">
+  <h1>Edit Todo</h1>
+
+  <div *ngIf="!todo">Loading...</div>
+
+  <div *ngIf="todo">
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" [(ngModel)]="todo.title" />
+    </div>
+
+    <div class="form-group">
+      <div class="checkbox-group">
+        <input type="checkbox" [(ngModel)]="todo.completed" />
+        <label>Completed</label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-success" (click)="save()" [disabled]="saving">Save</button>
+    </div>
+  </div>
+</div>

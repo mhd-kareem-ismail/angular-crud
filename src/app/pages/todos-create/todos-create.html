@@ -1,0 +1,19 @@
+<div class="container">
+  <h1>Create Todo</h1>
+
+  <div class="form-group">
+    <label>Title</label>
+    <input type="text" [(ngModel)]="title" placeholder="Enter todo title" />
+  </div>
+
+  <div class="form-group">
+    <div class="checkbox-group">
+      <input type="checkbox" [(ngModel)]="completed" />
+      <label>Completed</label>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-primary" (click)="create()" [disabled]="saving">Create</button>
+  </div>
+</div>

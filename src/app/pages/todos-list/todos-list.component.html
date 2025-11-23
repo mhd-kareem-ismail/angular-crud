@@ -1,0 +1,22 @@
+<div class="container">
+  <h1>My Todos</h1>
+
+  <button class="btn-primary add-btn" routerLink="/todos/new">Add New Todo</button>
+
+  <p *ngIf="loading">Loading...</p>
+
+  <ul>
+    @for (t of todos; track t.id) {
+    <li>
+      <div class="todo-content">
+        <input type="checkbox" [checked]="t.completed" disabled />
+        <span class="todo-title" [class.completed]="t.completed">{{ t.title }}</span>
+      </div>
+      <div class="todo-actions">
+        <button class="btn-primary" [routerLink]="['/todos', t.id]">Edit</button>
+        <button class="btn-danger" (click)="remove(t.id)">Delete</button>
+      </div>
+    </li>
+    }
+  </ul>
+</div>
